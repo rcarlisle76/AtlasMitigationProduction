@@ -123,7 +123,7 @@ const benefits = [
 
 // Service areas
 const serviceAreas = [
-  { city: "Powder Springs", slug: "acworth", featured: true },
+  { city: "Acworth", slug: "acworth", featured: true },
   { city: "Marietta", slug: "marietta", featured: true },
   { city: "Kennesaw", slug: "kennesaw", featured: true },
   { city: "Woodstock", slug: "woodstock", featured: false },
