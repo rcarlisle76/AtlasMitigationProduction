@@ -6,7 +6,7 @@ import Image from "next/image"
 import { Phone, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { BeforeAfterSlider } from "@/components/gallery"
+import { BeforeAfterSlider, PhotoLightbox } from "@/components/gallery"
 import { type PanoramaImage, type FieldPhoto, type GalleryProject } from "@/data/gallery"
 
 const fieldPhotoFilterLabels: Record<string, string> = {
@@ -30,6 +30,10 @@ export default function GalleryPageClient({
   galleryProjects,
 }: GalleryPageClientProps) {
   const [selectedFilter, setSelectedFilter] = useState<string>("all")
+  const [lightbox, setLightbox] = useState<{
+    photos: FieldPhoto[]
+    index: number
+  } | null>(null)
 
   const stormResponsePhotos = fieldPhotos.filter(
     (p) => p.caseStudy === DOUGLAS_STORM_CASE_STUDY
@@ -42,6 +46,8 @@ export default function GalleryPageClient({
     selectedFilter === "all"
       ? recentWorkPhotos
       : recentWorkPhotos.filter((p) => p.serviceType === selectedFilter)
+
+  const visibleStormPhotos = stormResponsePhotos.slice(0, 6)
 
   return (
     <>
@@ -155,17 +161,21 @@ export default function GalleryPageClient({
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {stormResponsePhotos.slice(0, 6).map((photo) => (
-              <div
+            {visibleStormPhotos.map((photo, i) => (
+              <button
                 key={photo.id}
-                className="overflow-hidden rounded-lg bg-white shadow-sm"
+                type="button"
+                onClick={() =>
+                  setLightbox({ photos: visibleStormPhotos, index: i })
+                }
+                className="group overflow-hidden rounded-lg bg-white text-left shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
@@ -178,7 +188,7 @@ export default function GalleryPageClient({
                     {photo.location}
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
@@ -226,17 +236,21 @@ export default function GalleryPageClient({
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredFieldPhotos.map((photo) => (
-              <div
+            {filteredFieldPhotos.map((photo, i) => (
+              <button
                 key={photo.id}
-                className="overflow-hidden rounded-lg border bg-white shadow-sm"
+                type="button"
+                onClick={() =>
+                  setLightbox({ photos: filteredFieldPhotos, index: i })
+                }
+                className="group overflow-hidden rounded-lg border bg-white text-left shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
@@ -252,7 +266,7 @@ export default function GalleryPageClient({
                     {photo.location}
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -362,6 +376,22 @@ export default function GalleryPageClient({
           </div>
         </div>
       </section>
+
+      <PhotoLightbox
+        photos={(lightbox?.photos ?? []).map((p) => ({
+          src: p.src,
+          alt: p.alt,
+          caption: p.caption,
+          location: p.location,
+        }))}
+        index={lightbox?.index ?? null}
+        onOpenChange={(open) => {
+          if (!open) setLightbox(null)
+        }}
+        onIndexChange={(index) =>
+          setLightbox((prev) => (prev ? { ...prev, index } : prev))
+        }
+      />
     </>
   )
 }
