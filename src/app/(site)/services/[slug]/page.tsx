@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { services, getServiceBySlug, getRelatedServices } from "@/data/services"
 import { ServiceSchema, FAQSchema, BreadcrumbSchema, HowToSchema } from "@/components/seo"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>
@@ -38,15 +39,15 @@ export async function generateMetadata({
   return {
     title: service.metaTitle,
     description: service.metaDescription,
-    openGraph: {
+    openGraph: buildOpenGraph({
       title: service.metaTitle,
       description: service.metaDescription,
-    },
-    twitter: {
-      card: "summary_large_image",
+      path: `/services/${slug}`,
+    }),
+    twitter: buildTwitter({
       title: service.metaTitle,
       description: service.metaDescription,
-    },
+    }),
     alternates: {
       canonical: `/services/${slug}`,
     },

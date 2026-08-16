@@ -275,6 +275,19 @@ export const recentBlogPostsQuery = groq`
   }
 `
 
+// Field Photos
+export const allFieldPhotosQuery = groq`
+  *[_type == "fieldPhoto"] | order(order asc) {
+    _id,
+    image,
+    alt,
+    caption,
+    location,
+    serviceType,
+    caseStudy
+  }
+`
+
 // Testimonials
 export const allTestimonialsQuery = groq`
   *[_type == "testimonial"] | order(featured desc, rating desc) {

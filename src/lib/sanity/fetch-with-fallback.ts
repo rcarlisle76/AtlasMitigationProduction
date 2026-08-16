@@ -6,13 +6,14 @@ import {
   allGalleryItemsQuery,
   allPanoramaImagesQuery,
   panoramaImageByIdQuery,
+  allFieldPhotosQuery,
   allTestimonialsQuery,
   featuredTestimonialsQuery,
 } from "./queries"
 
 // Import local data as fallbacks
 import { blogPosts, getRecentPosts, defaultAuthor, type BlogPost, type BlogAuthor, type PostType } from "@/data/blog-posts"
-import { galleryProjects, fallbackPanoramaImages, type GalleryProject, type PanoramaImage } from "@/data/gallery"
+import { galleryProjects, fallbackPanoramaImages, stormResponsePhotos, fieldPhotos, type GalleryProject, type PanoramaImage, type FieldPhoto } from "@/data/gallery"
 import { testimonials, type Testimonial } from "@/data/testimonials"
 
 // Check if Sanity is configured
@@ -132,6 +133,33 @@ export async function getPanoramaImageById(id: string): Promise<PanoramaImage | 
   }
 }
 
+// Field Photos
+const DOUGLAS_STORM_CASE_STUDY = "douglas-storm-response"
+
+function localFieldPhotoFallback(): FieldPhoto[] {
+  return [
+    ...stormResponsePhotos.map((p) => ({ ...p, caseStudy: DOUGLAS_STORM_CASE_STUDY })),
+    ...fieldPhotos,
+  ]
+}
+
+export async function getAllFieldPhotos(): Promise<FieldPhoto[]> {
+  if (!isSanityConfigured()) {
+    return localFieldPhotoFallback()
+  }
+
+  try {
+    const sanityPhotos = await client.fetch(allFieldPhotosQuery)
+    if (sanityPhotos && sanityPhotos.length > 0) {
+      return sanityPhotos.map(transformSanityFieldPhoto)
+    }
+    return localFieldPhotoFallback()
+  } catch (error) {
+    console.warn("Failed to fetch field photos from Sanity, using local data:", error)
+    return localFieldPhotoFallback()
+  }
+}
+
 // Testimonials
 export async function getAllTestimonials(): Promise<Testimonial[]> {
   if (!isSanityConfigured()) {
@@ -175,6 +203,7 @@ const sanityCategoryMap: Record<string, BlogPost["category"]> = {
   "insurance": "insurance",
   "prevention": "prevention",
   "restoration-tips": "restoration-tips",
+  "storm-damage": "storm-damage",
   // Map Sanity-only categories to appropriate local categories
   "tips": "restoration-tips",
   "emergency": "prevention",
@@ -209,6 +238,9 @@ function transformSanityBlogPost(sanityPost: any): BlogPost {
     category: mappedCategory,
     postType,
     instagramUrl: sanityPost.instagramUrl || undefined,
+    featuredImage: sanityPost.featuredImage?.asset
+      ? urlFor(sanityPost.featuredImage).width(1200).height(675).url()
+      : undefined,
     author,
     datePublished: sanityPost.publishedAt
       ? new Date(sanityPost.publishedAt).toISOString().split("T")[0]
@@ -286,6 +318,20 @@ function transformSanityGalleryItem(sanityItem: any): GalleryProject {
     ],
     beforeImage: beforeImageUrl,
     afterImage: afterImageUrl,
+  }
+}
+
+function transformSanityFieldPhoto(sanityItem: any): FieldPhoto {
+  return {
+    id: sanityItem._id,
+    src: sanityItem.image?.asset
+      ? urlFor(sanityItem.image).width(800).height(600).url()
+      : "/gallery/360-sample.jpg",
+    alt: sanityItem.alt || "",
+    caption: sanityItem.caption || "",
+    location: sanityItem.location || "",
+    serviceType: sanityItem.serviceType || "water-damage",
+    caseStudy: sanityItem.caseStudy || undefined,
   }
 }
 

@@ -41,6 +41,7 @@ export default defineConfig({
             // Gallery
             S.documentTypeListItem("galleryItem").title("Before/After Gallery"),
             S.documentTypeListItem("panoramaImage").title("360° Tours"),
+            S.documentTypeListItem("fieldPhoto").title("Field Photos"),
             // Blog
             S.documentTypeListItem("blogPost").title("Blog Posts"),
             // Testimonials

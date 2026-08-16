@@ -10,22 +10,22 @@ import {
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { ContactForm } from "./contact-form"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
+
+const ogTitle = "Contact Us | Atlas Mitigation"
+const ogDescription =
+  "24/7 emergency restoration. Contact us for fire, water, and mold damage restoration."
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact Atlas Mitigation for 24/7 emergency restoration services in Acworth, Marietta, Kennesaw and metro Atlanta. Call (770) 588-1119 or request a free quote online.",
-  openGraph: {
-    title: "Contact Us | Atlas Mitigation",
-    description:
-      "24/7 emergency restoration. Contact us for fire, water, and mold damage restoration.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Us | Atlas Mitigation",
-    description:
-      "24/7 emergency restoration. Contact us for fire, water, and mold damage restoration.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/contact",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/contact",
   },

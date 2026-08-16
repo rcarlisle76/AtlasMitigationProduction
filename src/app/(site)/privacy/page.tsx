@@ -1,22 +1,26 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Phone, Mail, MapPin } from "lucide-react"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
+
+const ogTitle = "Privacy Policy | Atlas Mitigation"
+const ogDescription =
+  "Learn how Atlas Mitigation collects, uses, and protects your personal information."
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Atlas Mitigation privacy policy. Learn how we collect, use, and protect your personal information in connection with our restoration services.",
-  openGraph: {
-    title: "Privacy Policy | Atlas Mitigation",
-    description:
-      "Learn how Atlas Mitigation collects, uses, and protects your personal information.",
-  },
-  twitter: {
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/privacy",
+  }),
+  twitter: buildTwitter({
+    title: ogTitle,
+    description: ogDescription,
     card: "summary",
-    title: "Privacy Policy | Atlas Mitigation",
-    description:
-      "Learn how Atlas Mitigation collects, uses, and protects your personal information.",
-  },
+  }),
   alternates: {
     canonical: "/privacy",
   },

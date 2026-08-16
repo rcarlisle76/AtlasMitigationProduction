@@ -117,6 +117,7 @@ export const blogPost = defineType({
           { title: "Insurance", value: "insurance" },
           { title: "Prevention", value: "prevention" },
           { title: "Restoration Tips", value: "restoration-tips" },
+          { title: "Storm Damage", value: "storm-damage" },
         ],
       },
     }),

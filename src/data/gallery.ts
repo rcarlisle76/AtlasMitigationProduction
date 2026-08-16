@@ -31,8 +31,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "water-damage",
     propertyType: "residential",
     location: "Acworth, GA",
-    beforeImage: "/gallery/before-1.jpg",
-    afterImage: "/gallery/after-1.jpg",
+    beforeImage: "/gallery/before-water-damage-1.jpg",
+    afterImage: "/gallery/after-water-damage-1.jpg",
     completionDate: "2024-01-15",
     duration: "5 days",
     stats: [
@@ -50,8 +50,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "fire-damage",
     propertyType: "luxury",
     location: "East Cobb, Marietta",
-    beforeImage: "/gallery/before-2.jpg",
-    afterImage: "/gallery/after-2.jpg",
+    beforeImage: "/gallery/before-fire-damage-2.jpg",
+    afterImage: "/gallery/after-fire-damage-2.jpg",
     completionDate: "2024-02-10",
     duration: "3 weeks",
     stats: [
@@ -69,8 +69,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "mold",
     propertyType: "residential",
     location: "Kennesaw, GA",
-    beforeImage: "/gallery/before-3.jpg",
-    afterImage: "/gallery/after-3.jpg",
+    beforeImage: "/gallery/before-mold-3.jpg",
+    afterImage: "/gallery/after-mold-3.jpg",
     completionDate: "2024-01-28",
     duration: "4 days",
     stats: [
@@ -88,8 +88,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "water-damage",
     propertyType: "luxury",
     location: "Historic Roswell, GA",
-    beforeImage: "/gallery/before-4.jpg",
-    afterImage: "/gallery/after-4.jpg",
+    beforeImage: "/gallery/before-water-damage-1.jpg",
+    afterImage: "/gallery/after-water-damage-1.jpg",
     completionDate: "2024-03-05",
     duration: "10 days",
     stats: [
@@ -107,8 +107,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "fire-damage",
     propertyType: "commercial",
     location: "Marietta, GA",
-    beforeImage: "/gallery/before-5.jpg",
-    afterImage: "/gallery/after-5.jpg",
+    beforeImage: "/gallery/before-fire-damage-2.jpg",
+    afterImage: "/gallery/after-fire-damage-2.jpg",
     completionDate: "2024-02-22",
     duration: "2 weeks",
     stats: [
@@ -126,8 +126,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "storm-damage",
     propertyType: "residential",
     location: "Lake Acworth, GA",
-    beforeImage: "/gallery/before-6.jpg",
-    afterImage: "/gallery/after-6.jpg",
+    beforeImage: "/gallery/real/acworth-storm-roof-damage.jpg",
+    afterImage: "/gallery/after-storm-damage-4.jpg",
     completionDate: "2024-03-18",
     duration: "12 days",
     stats: [
@@ -145,8 +145,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "smoke-damage",
     propertyType: "residential",
     location: "Towne Lake, Woodstock",
-    beforeImage: "/gallery/before-7.jpg",
-    afterImage: "/gallery/after-7.jpg",
+    beforeImage: "/gallery/before-fire-damage-2.jpg",
+    afterImage: "/gallery/after-fire-damage-2.jpg",
     completionDate: "2024-01-20",
     duration: "6 days",
     stats: [
@@ -164,8 +164,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "mold",
     propertyType: "luxury",
     location: "Windward, Alpharetta",
-    beforeImage: "/gallery/before-8.jpg",
-    afterImage: "/gallery/after-8.jpg",
+    beforeImage: "/gallery/before-mold-3.jpg",
+    afterImage: "/gallery/after-mold-3.jpg",
     completionDate: "2024-02-28",
     duration: "8 days",
     stats: [
@@ -183,8 +183,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "water-damage",
     propertyType: "residential",
     location: "Vinings, Smyrna",
-    beforeImage: "/gallery/before-9.jpg",
-    afterImage: "/gallery/after-9.jpg",
+    beforeImage: "/gallery/before-water-damage-1.jpg",
+    afterImage: "/gallery/after-water-damage-1.jpg",
     completionDate: "2024-03-12",
     duration: "7 days",
     stats: [
@@ -202,8 +202,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "water-damage",
     propertyType: "commercial",
     location: "Town Center, Kennesaw",
-    beforeImage: "/gallery/before-10.jpg",
-    afterImage: "/gallery/after-10.jpg",
+    beforeImage: "/gallery/real/kennesaw-water-damage-office.jpg",
+    afterImage: "/gallery/after-water-damage-1.jpg",
     completionDate: "2024-01-25",
     duration: "4 days",
     stats: [
@@ -221,8 +221,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "fire-damage",
     propertyType: "residential",
     location: "Downtown Canton, GA",
-    beforeImage: "/gallery/before-11.jpg",
-    afterImage: "/gallery/after-11.jpg",
+    beforeImage: "/gallery/before-fire-damage-2.jpg",
+    afterImage: "/gallery/after-fire-damage-2.jpg",
     completionDate: "2024-02-15",
     duration: "4 weeks",
     stats: [
@@ -240,8 +240,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "storm-damage",
     propertyType: "residential",
     location: "Lost Mountain, Powder Springs",
-    beforeImage: "/gallery/before-12.jpg",
-    afterImage: "/gallery/after-12.jpg",
+    beforeImage: "/gallery/before-storm-damage-4.jpg",
+    afterImage: "/gallery/after-storm-damage-4.jpg",
     completionDate: "2024-03-22",
     duration: "3 weeks",
     stats: [
@@ -259,8 +259,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "water-damage",
     propertyType: "luxury",
     location: "East Cobb, Marietta",
-    beforeImage: "/gallery/before-13.jpg",
-    afterImage: "/gallery/after-13.jpg",
+    beforeImage: "/gallery/before-water-damage-1.jpg",
+    afterImage: "/gallery/after-water-damage-1.jpg",
     completionDate: "2024-01-30",
     duration: "14 days",
     stats: [
@@ -278,8 +278,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "mold",
     propertyType: "residential",
     location: "Riverside, Roswell",
-    beforeImage: "/gallery/before-14.jpg",
-    afterImage: "/gallery/after-14.jpg",
+    beforeImage: "/gallery/real/roswell-mold-drywall-removal.jpg",
+    afterImage: "/gallery/after-mold-3.jpg",
     completionDate: "2024-02-18",
     duration: "5 days",
     stats: [
@@ -297,8 +297,8 @@ export const galleryProjects: GalleryProject[] = [
     serviceType: "smoke-damage",
     propertyType: "commercial",
     location: "Downtown Acworth, GA",
-    beforeImage: "/gallery/before-15.jpg",
-    afterImage: "/gallery/after-15.jpg",
+    beforeImage: "/gallery/before-fire-damage-2.jpg",
+    afterImage: "/gallery/after-fire-damage-2.jpg",
     completionDate: "2024-03-08",
     duration: "5 days",
     stats: [
@@ -306,6 +306,381 @@ export const galleryProjects: GalleryProject[] = [
       { label: "Kitchen Cleaned", value: "Deep clean" },
       { label: "Reopened", value: "6 days" },
     ],
+  },
+]
+
+export interface FieldPhoto {
+  id: string
+  src: string
+  alt: string
+  caption: string
+  location: string
+  serviceType: GalleryProject["serviceType"]
+  caseStudy?: string
+}
+
+// Real job-site photos from Atlas Mitigation crews (not staged before/after pairs).
+export const stormResponsePhotos: FieldPhoto[] = [
+  {
+    id: "storm-1",
+    src: "/gallery/storm-douglas/tree-through-roof-exterior.jpg",
+    alt: "Tree fallen through a roofline after storm damage in Douglas, GA",
+    caption:
+      "A mature pine came down directly through the roofline during the storm, exposing the attic and interior below.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-2",
+    src: "/gallery/storm-douglas/downed-tree-multiple-properties.jpg",
+    alt: "A large fallen tree spanning multiple properties after a storm",
+    caption:
+      "A single fallen tree spanned three properties — a common sight across Douglas, GA after the storm.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-3",
+    src: "/gallery/storm-douglas/ceiling-collapse-interior.jpg",
+    alt: "Collapsed bedroom ceiling with exposed insulation after storm damage",
+    caption:
+      "Inside a bedroom, the ceiling gave way under a fallen tree, dropping insulation and framing into the living space.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-4",
+    src: "/gallery/storm-douglas/exposed-roof-framing.jpg",
+    alt: "Exposed roof framing after storm damage assessment",
+    caption:
+      "With the roof deck breached, our crew assessed exposed framing before tarping to stop further water intrusion.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-5",
+    src: "/gallery/storm-douglas/crew-tarping-near-felled-tree.jpg",
+    alt: "Atlas Mitigation crew installing an emergency roof tarp next to a felled tree",
+    caption:
+      "Our team worked alongside downed trees to get emergency tarps installed the same day.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-6",
+    src: "/gallery/storm-douglas/technician-harness-roof-tarp.jpg",
+    alt: "Harnessed technician securing a tarp over a damaged roof",
+    caption:
+      "A harnessed technician secures a tarp over damaged shingles to protect the home until permanent repairs begin.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-7",
+    src: "/gallery/storm-douglas/wind-damage-siding-closeup.jpg",
+    alt: "Wind-damaged siding and exposed insulating sheathing",
+    caption:
+      "High winds tore siding and insulating sheathing loose, exposing the wall assembly beneath.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-8",
+    src: "/gallery/storm-douglas/moisture-meter-at-risk-reading.jpg",
+    alt: "Moisture meter showing an at-risk reading on water-damaged framing",
+    caption:
+      "Moisture meters let our techs find hidden water intrusion behind walls before it turns into mold.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-9",
+    src: "/gallery/storm-douglas/commercial-building-dehumidifiers.jpg",
+    alt: "Commercial-grade dehumidifiers set up inside a community building after storm damage",
+    caption:
+      "Storm response isn't just homes — we set up commercial-grade drying equipment for local businesses and community buildings too.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-10",
+    src: "/gallery/storm-douglas/stabilized-tarped-roof-wide.jpg",
+    alt: "A fully tarped roof stabilized after storm damage",
+    caption:
+      "A fully tarped roof, stabilized and weather-tight while the homeowner's insurance claim and permanent repairs move forward.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-11",
+    src: "/gallery/storm-douglas/interior-ceiling-hole-kitchen.jpg",
+    alt: "A hole punched through a kitchen ceiling exposing insulation and framing",
+    caption:
+      "A hole punched through this kitchen ceiling exposed insulation and framing after the storm.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-12",
+    src: "/gallery/storm-douglas/tarped-wall-and-roof-corner.jpg",
+    alt: "Torn siding and a breached roofline covered with tarps",
+    caption:
+      "Torn siding and a breached roofline covered with tarps to stop further water intrusion.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-13",
+    src: "/gallery/storm-douglas/completed-metal-roof-repair.jpg",
+    alt: "A finished standing-seam metal roof replacement",
+    caption:
+      "A finished standing-seam metal roof, one of the properties fully restored after the storm.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-14",
+    src: "/gallery/storm-douglas/commercial-roof-debris-cleanup.jpg",
+    alt: "Crew clearing storm debris from a commercial building roof",
+    caption:
+      "Our crew clearing storm debris from a commercial roof, with downed trees still blocking the road below.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-15",
+    src: "/gallery/storm-douglas/tree-limbs-over-roof.jpg",
+    alt: "Storm-snapped tree branches draped across a roofline",
+    caption:
+      "Storm-snapped branches draped across a roofline, assessed before cleanup and repair.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-16",
+    src: "/gallery/storm-douglas/cabin-style-home-tarped-roof.jpg",
+    alt: "A cabin-style home with a fully tarped roof",
+    caption:
+      "A fully tarped roof over a cabin-style home, secured and weather-tight.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-17",
+    src: "/gallery/storm-douglas/patched-roof-section-poolside-home.jpg",
+    alt: "A patched section of roofing on a home with a backyard pool",
+    caption:
+      "A patched section of roofing on a home with a pool and screened porch, part of our wider storm response.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-18",
+    src: "/gallery/storm-douglas/tarped-deck-and-roof-damage.jpg",
+    alt: "Tarped deck and roof damage after a storm",
+    caption:
+      "Storm damage to a home's deck and roofline, tarped to prevent further water intrusion.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-19",
+    src: "/gallery/storm-douglas/removing-storm-related-mold-drywall.jpg",
+    alt: "Crew removing mold-contaminated drywall after storm water intrusion",
+    caption:
+      "When storm intrusion sits too long it turns into mold — our crew removing contaminated drywall during follow-up work.",
+    location: "Douglas, GA",
+    serviceType: "mold",
+  },
+  {
+    id: "storm-20",
+    src: "/gallery/storm-douglas/tarped-roof-dormers-wide.jpg",
+    alt: "A tarped roof over a home with multiple dormers",
+    caption: "A fully tarped roof over a multi-dormer home, secured after the storm.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "storm-21",
+    src: "/gallery/storm-douglas/tarped-roof-from-truck.jpg",
+    alt: "A tarped roof seen from a crew truck in the driveway",
+    caption: "Another stop on our route through Douglas, GA — roof tarped and secured.",
+    location: "Douglas, GA",
+    serviceType: "storm-damage",
+  },
+]
+
+export const fieldPhotos: FieldPhoto[] = [
+  {
+    id: "field-1",
+    src: "/gallery/real/acworth-mold-crew-attic-access.jpg",
+    alt: "Crew in protective suits cutting attic access to reach a mold source",
+    caption:
+      "Our crew in full PPE cutting attic access to reach a hidden mold source in Acworth.",
+    location: "Acworth, GA",
+    serviceType: "mold",
+  },
+  {
+    id: "field-2",
+    src: "/gallery/real/acworth-containment-air-scrubber.jpg",
+    alt: "Negative-air containment and air scrubber running during mold remediation",
+    caption:
+      "Negative-air containment and an air scrubber running during a mold remediation job in Acworth.",
+    location: "Acworth, GA",
+    serviceType: "mold",
+  },
+  {
+    id: "field-3",
+    src: "/gallery/real/acworth-storm-roof-damage.jpg",
+    alt: "Storm-damaged roofline in Acworth after a fallen limb",
+    caption:
+      "Storm damage to an Acworth roofline after a fallen limb — assessed same-day.",
+    location: "Acworth, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "field-4",
+    src: "/gallery/real/kennesaw-water-damage-office.jpg",
+    alt: "Water damage pooling on the floor around office equipment",
+    caption:
+      "Water damage pooling around office equipment in Kennesaw before extraction began.",
+    location: "Kennesaw, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-5",
+    src: "/gallery/real/roswell-mold-drywall-removal.jpg",
+    alt: "Technicians removing mold-contaminated drywall",
+    caption:
+      "Our techs remove mold-contaminated drywall during a Roswell remediation project.",
+    location: "Roswell, GA",
+    serviceType: "mold",
+  },
+  {
+    id: "field-6",
+    src: "/gallery/real/sandy-springs-drying-equipment.jpg",
+    alt: "Industrial air movers and dehumidifier drying a gutted room",
+    caption:
+      "Industrial air movers and a dehumidifier drying a gutted room in Sandy Springs.",
+    location: "Sandy Springs, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-7",
+    src: "/gallery/real/powder-springs-exposed-framing.jpg",
+    alt: "Exposed ceiling joists and subfloor after water-damaged drywall removal",
+    caption:
+      "Ceiling and subfloor exposed after water-damaged drywall removal in Powder Springs.",
+    location: "Powder Springs, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-8",
+    src: "/gallery/real/marietta-tree-impact-damage.jpg",
+    alt: "Fallen tree breaching a home's exterior wall and roofline",
+    caption:
+      "A fallen tree breached this Marietta home's exterior wall and roofline.",
+    location: "Marietta, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "field-9",
+    src: "/gallery/real/dallas-storm-tree-removal-crew.jpg",
+    alt: "Crew clearing a fallen tree off a garage roof",
+    caption:
+      "Crews clearing a tree off a garage roof after storm damage in Dallas, GA.",
+    location: "Dallas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "field-10",
+    src: "/gallery/real/mcdonough-hardwood-floor-demo.jpg",
+    alt: "Crew removing water-damaged hardwood flooring",
+    caption:
+      "Removing water-damaged hardwood flooring in a McDonough home.",
+    location: "McDonough, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-11",
+    src: "/gallery/real/acworth-flooring-demo-debris.jpg",
+    alt: "Water-damaged flooring torn out and piled during demo",
+    caption: "Water-damaged flooring torn out and piled during demo in Acworth.",
+    location: "Acworth, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-12",
+    src: "/gallery/real/acworth-furniture-protection.jpg",
+    alt: "Furniture wrapped in plastic to protect it during restoration work",
+    caption: "Furniture wrapped and protected while we work around it in Acworth.",
+    location: "Acworth, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-13",
+    src: "/gallery/real/chattanooga-entryway-water-stains.jpg",
+    alt: "Water staining across an entryway floor",
+    caption:
+      "Water staining across an entryway floor in Chattanooga, documented before extraction and drying.",
+    location: "Chattanooga, TN",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-14",
+    src: "/gallery/real/atlanta-residential-exterior.jpg",
+    alt: "Residential property exterior in Atlanta, GA",
+    caption: "A residential property we serviced in the Atlanta area.",
+    location: "Atlanta, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-15",
+    src: "/gallery/real/braselton-residential-exterior.jpg",
+    alt: "Residential property exterior in Braselton, GA",
+    caption: "A residential property we serviced in Braselton.",
+    location: "Braselton, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-16",
+    src: "/gallery/real/cumming-commercial-exterior.jpg",
+    alt: "Commercial property exterior in Cumming, GA",
+    caption: "A commercial property we serviced in Cumming.",
+    location: "Cumming, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-17",
+    src: "/gallery/real/dallas-residential-exterior.jpg",
+    alt: "Residential property exterior in Dallas, GA",
+    caption: "A residential property we serviced in Dallas.",
+    location: "Dallas, GA",
+    serviceType: "storm-damage",
+  },
+  {
+    id: "field-18",
+    src: "/gallery/real/murphy-nc-commercial-exterior.jpg",
+    alt: "Commercial property exterior in Murphy, NC",
+    caption: "A commercial property we serviced in Murphy, NC.",
+    location: "Murphy, NC",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-19",
+    src: "/gallery/real/powder-springs-residential-exterior.jpg",
+    alt: "Residential property exterior in Powder Springs, GA",
+    caption: "A residential property we serviced near our Powder Springs home base.",
+    location: "Powder Springs, GA",
+    serviceType: "water-damage",
+  },
+  {
+    id: "field-20",
+    src: "/gallery/real/metro-atlanta-commercial-exterior.jpg",
+    alt: "Commercial strip retail exterior in the metro Atlanta area",
+    caption: "A commercial property we serviced in the metro Atlanta area.",
+    location: "Metro Atlanta, GA",
+    serviceType: "water-damage",
   },
 ]
 

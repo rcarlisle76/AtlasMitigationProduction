@@ -14,22 +14,22 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
+
+const ogTitle = "About Us | Atlas Mitigation"
+const ogDescription =
+  "Metro Atlanta's trusted fire and water damage restoration experts since 2010."
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Atlas Mitigation - metro Atlanta's trusted fire and water damage restoration experts. IICRC certified, 15+ years experience, specializing in high-end homes and commercial properties.",
-  openGraph: {
-    title: "About Us | Atlas Mitigation",
-    description:
-      "Metro Atlanta's trusted fire and water damage restoration experts since 2010.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Us | Atlas Mitigation",
-    description:
-      "Metro Atlanta's trusted fire and water damage restoration experts since 2010.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/about",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/about",
   },

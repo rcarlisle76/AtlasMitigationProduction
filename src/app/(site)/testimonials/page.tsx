@@ -6,24 +6,24 @@ import Link from "next/link"
 import { getAllTestimonials } from "@/lib/sanity/fetch-with-fallback"
 import { ReviewSchema } from "@/components/seo"
 import { YelpIcon } from "@/components/ui/yelp-icon"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 export const revalidate = 60
+
+const ogTitle = "Customer Testimonials | Atlas Mitigation"
+const ogDescription =
+  "Read what our customers say about Atlas Mitigation's restoration services. 5-star rated in metro Atlanta."
 
 export const metadata: Metadata = {
   title: "Customer Testimonials",
   description:
     "Read what our customers say about Atlas Mitigation's water damage, fire damage, and mold remediation services in metro Atlanta. 5-star rated restoration company.",
-  openGraph: {
-    title: "Customer Testimonials",
-    description:
-      "Read what our customers say about Atlas Mitigation's restoration services. 5-star rated in metro Atlanta.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Customer Testimonials",
-    description:
-      "Read what our customers say about Atlas Mitigation's restoration services. 5-star rated in metro Atlanta.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/testimonials",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/testimonials",
   },

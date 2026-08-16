@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Calendar, Clock, ArrowRight, Video } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -13,6 +14,38 @@ type PostTypeFilter = "all" | "article" | "vlog"
 interface BlogListClientProps {
   posts: BlogPost[]
   children?: ReactNode
+}
+
+function BlogThumbnail({ post }: { post: BlogPost }) {
+  const [failed, setFailed] = useState(false)
+
+  if (post.featuredImage && !failed) {
+    return (
+      <div className="relative aspect-video md:aspect-square md:h-full">
+        <Image
+          src={post.featuredImage}
+          alt={post.title}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 33vw"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div className="aspect-video bg-muted md:aspect-square md:h-full">
+      <div className="flex h-full items-center justify-center text-muted-foreground">
+        <div className="text-center">
+          <div className="text-sm font-medium">Featured Image</div>
+          <div className="text-xs">
+            {post.category ? post.category.replace("-", " ") : "General"}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function BlogListClient({ posts, children }: BlogListClientProps) {
@@ -120,22 +153,9 @@ export function BlogListClient({ posts, children }: BlogListClientProps) {
                       className="group overflow-hidden transition-shadow hover:shadow-lg"
                     >
                       <div className="grid gap-6 md:grid-cols-12">
-                        {/* Featured Image Placeholder */}
-                        <div className="md:col-span-4">
-                          <div className="aspect-video bg-muted md:aspect-square md:h-full">
-                            <div className="flex h-full items-center justify-center text-muted-foreground">
-                              <div className="text-center">
-                                <div className="text-sm font-medium">
-                                  Featured Image
-                                </div>
-                                <div className="text-xs">
-                                  {post.category
-                                    ? post.category.replace("-", " ")
-                                    : "General"}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                        {/* Featured Image */}
+                        <div className="min-w-0 overflow-hidden md:col-span-4">
+                          <BlogThumbnail post={post} />
                         </div>
 
                         {/* Content */}

@@ -5,22 +5,22 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { locations } from "@/data/locations"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
+
+const ogTitle = "Service Areas | Atlas Mitigation"
+const ogDescription =
+  "Professional restoration services throughout metro Atlanta. 24/7 emergency response."
 
 export const metadata: Metadata = {
   title: "Service Areas",
   description:
     "Atlas Mitigation serves Acworth, Marietta, Kennesaw, Woodstock, and the greater Atlanta metro area. 24/7 emergency fire and water damage restoration. Call (770) 588-1119.",
-  openGraph: {
-    title: "Service Areas | Atlas Mitigation",
-    description:
-      "Professional restoration services throughout metro Atlanta. 24/7 emergency response.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Service Areas | Atlas Mitigation",
-    description:
-      "Professional restoration services throughout metro Atlanta. 24/7 emergency response.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/locations",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/locations",
   },

@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge"
 import { locations, getLocationBySlug } from "@/data/locations"
 import { services } from "@/data/services"
 import { BreadcrumbSchema } from "@/components/seo"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 interface LocationPageProps {
   params: Promise<{ city: string }>
@@ -41,15 +42,15 @@ export async function generateMetadata({
   return {
     title: location.metaTitle,
     description: location.metaDescription,
-    openGraph: {
+    openGraph: buildOpenGraph({
       title: location.metaTitle,
       description: location.metaDescription,
-    },
-    twitter: {
-      card: "summary_large_image",
+      path: `/locations/${city}`,
+    }),
+    twitter: buildTwitter({
       title: location.metaTitle,
       description: location.metaDescription,
-    },
+    }),
     alternates: {
       canonical: `/locations/${city}`,
     },
@@ -63,6 +64,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
   if (!location) {
     notFound()
   }
+
+  const isRegional = location.serviceMode === "regional"
 
   return (
     <>
@@ -104,9 +107,20 @@ export default async function LocationPage({ params }: LocationPageProps) {
               <p className="mt-4 text-lg text-white/60">{location.county}</p>
 
               <p className="mt-6 text-lg text-white/80">
-                24/7 emergency fire and water damage restoration serving{" "}
-                {location.city} and surrounding areas. Our certified technicians
-                respond in {location.responseTime} on average.
+                {isRegional ? (
+                  <>
+                    Regional storm and disaster response restoration serving{" "}
+                    {location.city} on a project basis. Response is coordinated
+                    in {location.responseTime}, outside our standard
+                    same-day local dispatch area.
+                  </>
+                ) : (
+                  <>
+                    24/7 emergency fire and water damage restoration serving{" "}
+                    {location.city} and surrounding areas. Our certified
+                    technicians respond in {location.responseTime} on average.
+                  </>
+                )}
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -165,9 +179,11 @@ export default async function LocationPage({ params }: LocationPageProps) {
               <Card className="bg-white/10 border-white/20">
                 <CardContent className="p-6 text-center text-white">
                   <Building2 className="mx-auto h-8 w-8 text-atlas-primary" />
-                  <div className="mt-4 text-3xl font-bold">24/7</div>
+                  <div className="mt-4 text-3xl font-bold">
+                    {isRegional ? "Project-Basis" : "24/7"}
+                  </div>
                   <div className="mt-1 text-sm text-white/70">
-                    Emergency Availability
+                    {isRegional ? "Regional Deployment" : "Emergency Availability"}
                   </div>
                 </CardContent>
               </Card>
@@ -238,7 +254,9 @@ export default async function LocationPage({ params }: LocationPageProps) {
                 Neighborhoods We Serve
               </h2>
               <p className="mt-2 text-muted-foreground">
-                Fast response to all {location.city} neighborhoods
+                {isRegional
+                  ? `Areas covered during our ${location.city} deployment`
+                  : `Fast response to all ${location.city} neighborhoods`}
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3">
                 {location.neighborhoods.map((neighborhood) => (
@@ -287,52 +305,54 @@ export default async function LocationPage({ params }: LocationPageProps) {
       </section>
 
       {/* Testimonial Placeholder */}
-      <section className="bg-atlas-secondary py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">
-              What {location.city} Customers Say
-            </h2>
-          </div>
+      {!isRegional && (
+        <section className="bg-atlas-secondary py-16 text-white sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold tracking-tight">
+                What {location.city} Customers Say
+              </h2>
+            </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="bg-white/10 border-white/20">
-                <CardContent className="p-6">
-                  <div className="flex gap-1">
-                    {[...Array(5)].map((_, j) => (
-                      <svg
-                        key={j}
-                        className="h-5 w-5 fill-atlas-accent text-atlas-accent"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="mt-4 text-white/80">
-                    &quot;Excellent service! They responded quickly and did an
-                    amazing job restoring our home after water damage.&quot;
-                  </p>
-                  <div className="mt-4 border-t border-white/20 pt-4">
-                    <div className="font-medium">Customer Name</div>
-                    <div className="text-sm text-white/60">
-                      {location.city}, {location.state}
+            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <Card key={i} className="bg-white/10 border-white/20">
+                  <CardContent className="p-6">
+                    <div className="flex gap-1">
+                      {[...Array(5)].map((_, j) => (
+                        <svg
+                          key={j}
+                          className="h-5 w-5 fill-atlas-accent text-atlas-accent"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                    <p className="mt-4 text-white/80">
+                      &quot;Excellent service! They responded quickly and did an
+                      amazing job restoring our home after water damage.&quot;
+                    </p>
+                    <div className="mt-4 border-t border-white/20 pt-4">
+                      <div className="font-medium">Customer Name</div>
+                      <div className="text-sm text-white/60">
+                        {location.city}, {location.state}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Other Locations */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-2xl font-bold tracking-tight">
-              Nearby Service Areas
+              {isRegional ? "Our Standard Service Areas" : "Nearby Service Areas"}
             </h2>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -360,8 +380,17 @@ export default async function LocationPage({ params }: LocationPageProps) {
             Need Restoration in {location.city}?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">
-            Contact us for a free estimate or call now for 24/7 emergency
-            response. Average response time: {location.responseTime}.
+            {isRegional ? (
+              <>
+                Contact us to discuss a regional response. Typical
+                coordination time: {location.responseTime}.
+              </>
+            ) : (
+              <>
+                Contact us for a free estimate or call now for 24/7 emergency
+                response. Average response time: {location.responseTime}.
+              </>
+            )}
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button

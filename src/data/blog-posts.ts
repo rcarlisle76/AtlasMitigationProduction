@@ -5,6 +5,7 @@ export type BlogCategory =
   | "insurance"
   | "prevention"
   | "restoration-tips"
+  | "storm-damage"
 
 export interface BlogAuthor {
   name: string
@@ -59,6 +60,10 @@ export const blogCategories: Record<
   "restoration-tips": {
     label: "Restoration Tips",
     color: "bg-gray-100 text-gray-800 border-gray-200",
+  },
+  "storm-damage": {
+    label: "Storm Damage",
+    color: "bg-orange-100 text-orange-800 border-orange-200",
   },
 }
 
@@ -1552,6 +1557,123 @@ If you\'re dealing with water damage in Marietta, call Atlas Mitigation at (770)
     relatedPosts: [
       "what-to-do-immediately-after-water-damage",
       "how-long-does-water-damage-restoration-take",
+    ],
+  },
+  {
+    slug: "storm-damage-case-study-douglas-ga",
+    postType: "article",
+    title: "Storm Damage Case Study: Our Emergency Response in Douglas, GA",
+    excerpt:
+      "When a major storm tore through Douglas, GA, our crews were on the ground tarping roofs, extracting water, and drying out homes and businesses. Here's what we found and how we responded, in photos.",
+    content: `# Storm Damage Case Study: Our Emergency Response in Douglas, GA
+
+When severe storms move through North Georgia, the damage rarely stays contained to a single house. In Douglas, GA, one storm system brought down mature trees across entire streets, breached roofs, and left homes and local businesses exposed to the elements. Our crews mobilized to assess damage, stop water intrusion, and begin the long process of getting families and business owners back on their feet.
+
+This case study walks through that response in the words and photos of our crews on site—from the first assessment to the final tarped roof.
+
+## The Scene We Found
+
+Storm damage response starts with understanding what you're dealing with. In Douglas, that meant streets blocked by fallen trees and roofs breached in multiple places across the same neighborhood.
+
+![Tree fallen through a roofline after storm damage in Douglas, GA](/gallery/storm-douglas/tree-through-roof-exterior.jpg)
+
+A mature pine came down directly through the roofline of this home, exposing the attic and interior below to rain and wind.
+
+![A large fallen tree spanning multiple properties after a storm](/gallery/storm-douglas/downed-tree-multiple-properties.jpg)
+
+This wasn't an isolated incident. A single fallen tree spanned three properties—a common sight across Douglas after the storm passed through.
+
+## Inside the Damage
+
+Once a roof is breached, water intrusion moves fast. Our technicians went room by room to document what was happening inside each affected home.
+
+![Collapsed bedroom ceiling with exposed insulation after storm damage](/gallery/storm-douglas/ceiling-collapse-interior.jpg)
+
+Inside one bedroom, the ceiling gave way under the weight of a fallen tree, dropping insulation and framing directly into the living space.
+
+![A hole punched through a kitchen ceiling exposing insulation and framing](/gallery/storm-douglas/interior-ceiling-hole-kitchen.jpg)
+
+In another home, a hole punched through the kitchen ceiling left insulation and framing exposed just above where a family cooks dinner every night.
+
+## Assessing Before We Move
+
+Before any tarping or repair work begins, our crews assess structural risk and map moisture that isn't visible to the naked eye.
+
+![Exposed roof framing after storm damage assessment](/gallery/storm-douglas/exposed-roof-framing.jpg)
+
+With the roof deck breached, our crew assessed exposed framing before tarping to stop further water intrusion. Every beam and rafter gets checked for structural integrity before we send anyone up.
+
+![Moisture meter showing an at-risk reading on water-damaged framing](/gallery/storm-douglas/moisture-meter-at-risk-reading.jpg)
+
+Moisture meters let our techs find hidden water intrusion behind walls and inside framing before it turns into a mold problem weeks later. An at-risk reading here tells us exactly where drying equipment needs to go.
+
+## Getting Roofs Weather-Tight, Fast
+
+The single most important thing we can do in the first hours after a storm is stop water from getting in. That means emergency tarping, even while crews are still working around downed trees.
+
+![Atlas Mitigation crew installing an emergency roof tarp next to a felled tree](/gallery/storm-douglas/crew-tarping-near-felled-tree.jpg)
+
+Our team worked alongside downed trees still waiting on removal to get emergency tarps installed the same day.
+
+![Harnessed technician securing a tarp over a damaged roof](/gallery/storm-douglas/technician-harness-roof-tarp.jpg)
+
+Roof work after a storm isn't simple—debris, weakened decking, and wet shingles make it dangerous. Our technicians work harnessed and in pairs to secure tarps safely.
+
+![Wind-damaged siding and exposed insulating sheathing](/gallery/storm-douglas/wind-damage-siding-closeup.jpg)
+
+It wasn't just roofs. High winds tore siding and insulating sheathing loose on several homes, exposing the wall assembly underneath to the weather.
+
+## Drying Homes and Businesses
+
+Storm response in Douglas wasn't limited to houses. Local businesses and community buildings took on water too, and getting them dry quickly meant getting them back open sooner.
+
+![Commercial-grade dehumidifiers set up inside a community building after storm damage](/gallery/storm-douglas/commercial-building-dehumidifiers.jpg)
+
+We set up commercial-grade drying equipment inside affected businesses and community buildings, running the same industrial dehumidifiers and air movers we use in residential jobs, sized up for larger open spaces.
+
+## When Water Sits Too Long: Mold Follow-Up
+
+Not every property got dried out fast enough to avoid secondary damage. When storm water sits behind drywall for days, mold isn't a possibility—it's a certainty.
+
+![Crew removing mold-contaminated drywall after storm water intrusion](/gallery/storm-douglas/removing-storm-related-mold-drywall.jpg)
+
+Our crew returned to several properties for follow-up work, removing mold-contaminated drywall that had been sitting wet since the storm. This is exactly why we push homeowners to call within the first 24 to 48 hours—it's the difference between a drying job and a mold remediation job.
+
+## The Road to Full Repair
+
+Emergency tarping buys time. It protects a home while insurance claims move forward and permanent repairs get scheduled. Over the following weeks, our crews returned to Douglas to finish the job.
+
+![A fully tarped roof stabilized after storm damage](/gallery/storm-douglas/stabilized-tarped-roof-wide.jpg)
+
+A fully tarped roof, stabilized and weather-tight, buys homeowners the time they need while claims and permanent repairs move forward.
+
+![A finished standing-seam metal roof replacement](/gallery/storm-douglas/completed-metal-roof-repair.jpg)
+
+And for some homes, the story ends here—a finished standing-seam metal roof, fully restored and better protected against the next storm than it was before.
+
+## What This Storm Taught Us (Again)
+
+Every major storm response reinforces the same lessons. Speed matters—the gap between a same-day tarp and a week-long delay is often the gap between a repair job and a full remediation job. Hidden moisture matters—what you can't see behind a wall or under insulation is often worse than what you can. And coordination matters—when an entire neighborhood is affected at once, getting crews, equipment, and materials to the right properties in the right order is its own kind of emergency response.
+
+We photographed dozens of properties during this response. You can see the full photo set from our crews on the ground in Douglas on our [project gallery](/gallery).
+
+## If Your Property Was Affected by Storm Damage
+
+Whether you're dealing with a breached roof, downed trees, wind-damaged siding, or water intrusion that's already turned into mold, the same rule applies: the sooner we're on site, the less damage you'll have to repair.
+
+Atlas Mitigation provides 24/7 emergency storm response throughout Douglas and the greater metro Atlanta and North Georgia area, including emergency tarping, water extraction, structural drying, and mold remediation. Call us at (770) 588-1119—we respond fast because storm damage doesn't wait for business hours.`,
+    category: "storm-damage",
+    featuredImage: "/gallery/storm-douglas/tree-through-roof-exterior.jpg",
+    datePublished: "2026-07-14",
+    author: defaultAuthor,
+    readTime: 6,
+    metaTitle:
+      "Storm Damage Case Study: Douglas, GA Emergency Response | Atlas Mitigation",
+    metaDescription:
+      "See how Atlas Mitigation responded to major storm damage in Douglas, GA — real photos of emergency tarping, water extraction, drying, and mold remediation from our crews on site.",
+    relatedPosts: [
+      "what-to-do-immediately-after-water-damage",
+      "preventing-mold-after-water-damage",
     ],
   },
 ]

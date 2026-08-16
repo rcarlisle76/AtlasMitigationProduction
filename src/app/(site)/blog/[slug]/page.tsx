@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import { Calendar, Clock, User, ArrowRight, Phone, Share2, Video } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -13,6 +14,7 @@ import {
 } from "@/data/blog-posts"
 import { getBlogPostBySlug } from "@/lib/sanity/fetch-with-fallback"
 import { ArticleSchema, BreadcrumbSchema } from "@/components/seo"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 // Revalidate blog posts every 60 seconds so edits appear without redeploying
 export const revalidate = 60
@@ -44,19 +46,21 @@ export async function generateMetadata({
   return {
     title: post.metaTitle,
     description: post.metaDescription,
-    openGraph: {
+    openGraph: buildOpenGraph({
       title: post.metaTitle,
       description: post.metaDescription,
+      path: `/blog/${slug}`,
+      image: post.featuredImage,
       type: "article",
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified || post.datePublished,
       authors: [post.author.name],
-    },
-    twitter: {
-      card: "summary_large_image",
+    }),
+    twitter: buildTwitter({
       title: post.metaTitle,
       description: post.metaDescription,
-    },
+      image: post.featuredImage,
+    }),
     alternates: {
       canonical: `/blog/${slug}`,
     },
@@ -64,7 +68,10 @@ export async function generateMetadata({
 }
 
 function renderContentBlock(block: string, index: number) {
-  if (block.startsWith("## ")) {
+  if (block.startsWith("# ")) {
+    // The page title is already rendered in the hero section above.
+    return null
+  } else if (block.startsWith("## ")) {
     return (
       <h2 key={index} className="mt-8 text-2xl font-bold first:mt-0">
         {block.replace("## ", "")}
@@ -96,6 +103,24 @@ function renderContentBlock(block: string, index: number) {
       <ol key={index} className="my-4 list-decimal space-y-2 pl-6">
         {items}
       </ol>
+    )
+  } else if (/^!\[([^\]]*)\]\(([^)]+)\)$/.test(block)) {
+    const [, alt, src] = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/)!
+    return (
+      <div key={index} className="my-8">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 800px"
+          />
+        </div>
+        {alt && (
+          <p className="mt-2 text-sm text-muted-foreground">{alt}</p>
+        )}
+      </div>
     )
   } else if (block.startsWith("**") && block.endsWith("**")) {
     return (
@@ -225,13 +250,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Featured Image */}
       <section className="border-b">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="aspect-video overflow-hidden rounded-lg bg-muted">
-            <div className="flex h-full items-center justify-center text-muted-foreground">
-              <div className="text-center">
-                <div className="text-lg font-medium">Featured Image</div>
-                <div className="text-sm">{post.title}</div>
+          <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+            {post.featuredImage ? (
+              <Image
+                src={post.featuredImage}
+                alt={post.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                priority
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-muted-foreground">
+                <div className="text-center">
+                  <div className="text-lg font-medium">Featured Image</div>
+                  <div className="text-sm">{post.title}</div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

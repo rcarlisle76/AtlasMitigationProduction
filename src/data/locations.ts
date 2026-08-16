@@ -11,6 +11,12 @@ export interface Location {
   projectsCompleted: number
   metaTitle: string
   metaDescription: string
+  /**
+   * "standard" (default) = local metro-Atlanta footprint with same-day emergency dispatch.
+   * "regional" = outside the standard footprint; served on a project/deployment basis only.
+   * Controls whether the location page shows 24/7 emergency language and customer testimonials.
+   */
+  serviceMode?: "standard" | "regional"
 }
 
 export const locations: Location[] = [
@@ -377,6 +383,72 @@ export const locations: Location[] = [
     metaTitle: "Water & Fire Damage Restoration Sandy Springs GA | 24/7 Emergency",
     metaDescription:
       "Premium water and fire damage restoration in Sandy Springs, GA. Serving Riverside, Mount Vernon & all Fulton County neighborhoods. Call (770) 588-1119.",
+  },
+  {
+    slug: "braselton",
+    city: "Braselton",
+    state: "GA",
+    county: "Jackson County",
+    featured: false,
+    description:
+      "Atlas Mitigation extends professional restoration services to Braselton, Georgia, a fast-growing community spanning Jackson, Hall, Gwinnett, and Barrow counties. From established neighborhoods to newer developments near the Chateau Elan area, our certified technicians provide the same rapid emergency response and thorough water, fire, and mold restoration that homeowners throughout North Georgia rely on.",
+    neighborhoods: ["Downtown Braselton", "Chateau Elan", "Mill Creek", "Jefferson Highway Area"],
+    zipCodes: ["30517"],
+    responseTime: "70 minutes",
+    projectsCompleted: 19,
+    metaTitle: "Water & Fire Damage Restoration Braselton GA | 24/7 Service",
+    metaDescription:
+      "Professional water and fire damage restoration in Braselton, GA. Chateau Elan & surrounding areas. Certified technicians. Call (770) 588-1119.",
+  },
+  {
+    slug: "cumming",
+    city: "Cumming",
+    state: "GA",
+    county: "Forsyth County",
+    featured: false,
+    description:
+      "Atlas Mitigation provides professional restoration services to Cumming, Georgia, the county seat of one of the fastest-growing counties in the state. From residential neighborhoods near Vickery Village to commercial properties along the Highway 400 corridor, our certified technicians deliver fast emergency response and complete restoration for water, fire, mold, and storm damage throughout Forsyth County.",
+    neighborhoods: ["Downtown Cumming", "Vickery Village", "Sawnee Mountain", "Highway 400 Corridor"],
+    zipCodes: ["30040", "30041"],
+    responseTime: "60 minutes",
+    projectsCompleted: 22,
+    metaTitle: "Water & Fire Damage Restoration Cumming GA | Forsyth County",
+    metaDescription:
+      "24/7 water and fire damage restoration in Cumming & Forsyth County, GA. Vickery Village, Downtown Cumming & surrounding areas. Call (770) 588-1119.",
+  },
+  {
+    slug: "douglas",
+    city: "Douglas",
+    state: "GA",
+    county: "Coffee County",
+    featured: false,
+    description:
+      "Atlas Mitigation mobilized a regional storm-response team to Douglas, Georgia, and surrounding Coffee County after a major hurricane caused widespread wind and tree damage across the area. This deployment sits outside our standard metro-Atlanta service footprint — our crews spent extended time on the ground providing emergency roof tarping, storm debris cleanup, moisture assessment, and drying services for homes, businesses, and community buildings hit hardest by the storm. Response to Douglas is coordinated on a regional, project basis rather than our standard local emergency dispatch.",
+    neighborhoods: ["Douglas city limits", "Coffee County"],
+    zipCodes: ["31533"],
+    responseTime: "24-48 hours",
+    projectsCompleted: 15,
+    metaTitle: "Storm & Hurricane Damage Response Douglas GA | Regional Team",
+    metaDescription:
+      "Regional storm and hurricane damage response in Douglas, GA & Coffee County. Emergency roof tarping, debris cleanup, water extraction. Call (770) 588-1119.",
+    serviceMode: "regional",
+  },
+  {
+    slug: "chattanooga",
+    city: "Chattanooga",
+    state: "TN",
+    county: "Hamilton County",
+    featured: false,
+    description:
+      "Atlas Mitigation has taken on water damage restoration projects in Chattanooga, Tennessee on a project basis, extending select jobs beyond our core metro-Atlanta footprint. Our certified technicians bring the same water extraction, drying, and restoration standards to Chattanooga properties that we apply throughout North Georgia. Because Chattanooga is outside our standard local service area, response is scheduled rather than same-day.",
+    neighborhoods: ["Chattanooga"],
+    zipCodes: ["37402"],
+    responseTime: "48-72 hours",
+    projectsCompleted: 1,
+    metaTitle: "Water Damage Restoration Chattanooga TN | Project-Basis Service",
+    metaDescription:
+      "Water damage restoration in Chattanooga, TN, available on a project basis. Certified technicians, North Georgia standards. Call (770) 588-1119.",
+    serviceMode: "regional",
   },
 ]
 

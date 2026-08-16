@@ -9,25 +9,25 @@ import {
   getRecentBlogPosts,
 } from "@/lib/sanity/fetch-with-fallback"
 import { BlogListClient } from "./blog-list-client"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 // Revalidate blog listing every 60 seconds so new posts appear without redeploying
 export const revalidate = 60
+
+const ogTitle = "Restoration Tips & Guides Blog | Atlas Mitigation"
+const ogDescription =
+  "Expert tips on water damage, fire restoration, mold prevention, and insurance claims from Atlanta's restoration specialists."
 
 export const metadata: Metadata = {
   title: "Restoration Tips & Guides Blog | Atlanta GA",
   description:
     "Expert tips on water damage, fire restoration, mold prevention, and insurance claims. Professional guidance from Atlanta's restoration specialists.",
-  openGraph: {
-    title: "Restoration Tips & Guides Blog | Atlas Mitigation",
-    description:
-      "Expert tips on water damage, fire restoration, mold prevention, and insurance claims from Atlanta's restoration specialists.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Restoration Tips & Guides Blog | Atlas Mitigation",
-    description:
-      "Expert tips on water damage, fire restoration, mold prevention, and insurance claims from Atlanta's restoration specialists.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/blog",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/blog",
   },

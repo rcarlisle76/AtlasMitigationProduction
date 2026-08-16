@@ -4,22 +4,22 @@ import { Phone, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { services } from "@/data/services"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
+
+const ogTitle = "Restoration Services | Atlas Mitigation"
+const ogDescription =
+  "Complete fire, water, mold, and storm damage restoration services in metro Atlanta. 24/7 emergency response."
 
 export const metadata: Metadata = {
   title: "Restoration Services",
   description:
     "Complete fire, water, mold, and storm damage restoration services in Acworth, Marietta, Kennesaw and metro Atlanta. 24/7 emergency response. IICRC certified. Call (770) 588-1119.",
-  openGraph: {
-    title: "Restoration Services | Atlas Mitigation",
-    description:
-      "Complete fire, water, mold, and storm damage restoration services in metro Atlanta. 24/7 emergency response.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Restoration Services | Atlas Mitigation",
-    description:
-      "Complete fire, water, mold, and storm damage restoration services in metro Atlanta. 24/7 emergency response.",
-  },
+  openGraph: buildOpenGraph({
+    title: ogTitle,
+    description: ogDescription,
+    path: "/services",
+  }),
+  twitter: buildTwitter({ title: ogTitle, description: ogDescription }),
   alternates: {
     canonical: "/services",
   },

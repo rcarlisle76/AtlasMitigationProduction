@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { PanoramaViewer } from "@/components/gallery/PanoramaViewer"
 import { getPanoramaImageById, getAllPanoramaImages } from "@/lib/sanity/fetch-with-fallback"
+import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 interface PanoramaPageProps {
   params: Promise<{ id: string }>
@@ -19,11 +20,24 @@ export async function generateMetadata({ params }: PanoramaPageProps): Promise<M
     return { title: "360° Tour Not Found" }
   }
 
+  const title = `${panorama.title} — 360° Virtual Tour`
+  const description =
+    panorama.description ||
+    `Explore this ${panorama.serviceTitle || "restoration"} project in immersive 360°. Atlas Mitigation — Call (770) 588-1119.`
+
   return {
-    title: `${panorama.title} — 360° Virtual Tour`,
-    description:
-      panorama.description ||
-      `Explore this ${panorama.serviceTitle || "restoration"} project in immersive 360°. Atlas Mitigation — Call (770) 588-1119.`,
+    title,
+    description,
+    openGraph: buildOpenGraph({
+      title,
+      description,
+      path: `/gallery/360/${id}`,
+      image: panorama.thumbnailUrl,
+    }),
+    twitter: buildTwitter({ title, description, image: panorama.thumbnailUrl }),
+    alternates: {
+      canonical: `/gallery/360/${id}`,
+    },
   }
 }
 
