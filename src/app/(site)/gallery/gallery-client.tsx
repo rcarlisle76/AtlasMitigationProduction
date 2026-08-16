@@ -6,7 +6,8 @@ import Image from "next/image"
 import { Phone, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { type PanoramaImage, type FieldPhoto } from "@/data/gallery"
+import { BeforeAfterSlider } from "@/components/gallery"
+import { type PanoramaImage, type FieldPhoto, type GalleryProject } from "@/data/gallery"
 
 const fieldPhotoFilterLabels: Record<string, string> = {
   all: "All Photos",
@@ -20,11 +21,13 @@ const DOUGLAS_STORM_CASE_STUDY = "douglas-storm-response"
 interface GalleryPageClientProps {
   panoramaImages: PanoramaImage[]
   fieldPhotos: FieldPhoto[]
+  galleryProjects: GalleryProject[]
 }
 
 export default function GalleryPageClient({
   panoramaImages,
   fieldPhotos,
+  galleryProjects,
 }: GalleryPageClientProps) {
   const [selectedFilter, setSelectedFilter] = useState<string>("all")
 
@@ -72,6 +75,67 @@ export default function GalleryPageClient({
           </div>
         </div>
       </section>
+
+      {/* Before & After Transformations */}
+      {galleryProjects.length > 0 && (
+        <section className="py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <Badge className="mb-4 bg-atlas-primary">Transformations</Badge>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Before &amp; After
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                Drag the slider to see the full transformation on real
+                restoration projects.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-10 lg:grid-cols-2">
+              {galleryProjects.map((project) => (
+                <div
+                  key={project.id}
+                  className="overflow-hidden rounded-lg border bg-white shadow-sm"
+                >
+                  <BeforeAfterSlider
+                    beforeImage={project.beforeImage}
+                    afterImage={project.afterImage}
+                    beforeAlt={`${project.title} — before`}
+                    afterAlt={`${project.title} — after`}
+                  />
+                  <div className="p-6">
+                    <h3 className="text-lg font-semibold">{project.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {project.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-atlas-primary">
+                      <div className="flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {project.location}
+                      </div>
+                      {project.duration && <span>{project.duration}</span>}
+                    </div>
+                    {project.stats.length > 0 && (
+                      <div className="mt-4 grid grid-cols-3 gap-2 border-t pt-4">
+                        {project.stats.map((stat) => (
+                          <div key={stat.label}>
+                            <div className="text-sm font-bold">
+                              {stat.value}
+                            </div>
+                            <div className="text-xs text-muted-foreground">
+                              {stat.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Storm Response Case Study */}
       <section className="bg-secondary py-16 sm:py-24">

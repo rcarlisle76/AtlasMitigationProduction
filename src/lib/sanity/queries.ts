@@ -143,7 +143,8 @@ export const allGalleryItemsQuery = groq`
     },
     location-> {
       _id,
-      city
+      city,
+      state
     },
     beforeImage,
     afterImage,

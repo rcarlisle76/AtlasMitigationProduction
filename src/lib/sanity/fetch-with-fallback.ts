@@ -304,18 +304,24 @@ function transformSanityGalleryItem(sanityItem: any): GalleryProject {
     serviceType: serviceSlug,
     propertyType: sanityItem.propertyType || "residential",
     location: sanityItem.location?.city
-      ? `${sanityItem.location.city}, GA`
+      ? `${sanityItem.location.city}, ${sanityItem.location.state || "GA"}`
       : "Atlanta, GA",
     description: sanityItem.description || "",
     completionDate: sanityItem.completionDate
       ? new Date(sanityItem.completionDate).toISOString().split("T")[0]
       : new Date().toISOString().split("T")[0],
-    duration: sanityItem.stats?.duration || "3-5 days",
+    duration: sanityItem.stats?.duration || "",
     stats: [
-      { label: "Area", value: sanityItem.stats?.area || "N/A" },
-      { label: "Duration", value: sanityItem.stats?.duration || "N/A" },
-      { label: "Completion", value: sanityItem.stats?.timeToComplete || "N/A" },
-    ],
+      sanityItem.stats?.area && { label: "Area", value: sanityItem.stats.area },
+      sanityItem.stats?.duration && {
+        label: "Duration",
+        value: sanityItem.stats.duration,
+      },
+      sanityItem.stats?.timeToComplete && {
+        label: "Completion",
+        value: sanityItem.stats.timeToComplete,
+      },
+    ].filter(Boolean),
     beforeImage: beforeImageUrl,
     afterImage: afterImageUrl,
   }

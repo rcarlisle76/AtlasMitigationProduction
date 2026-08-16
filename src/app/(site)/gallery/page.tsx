@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 import GalleryPageClient from "./gallery-client"
-import { getAllPanoramaImages, getAllFieldPhotos } from "@/lib/sanity/fetch-with-fallback"
+import {
+  getAllPanoramaImages,
+  getAllFieldPhotos,
+  getAllGalleryItems,
+} from "@/lib/sanity/fetch-with-fallback"
 import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 export const revalidate = 60
@@ -25,11 +29,16 @@ export const metadata: Metadata = {
 }
 
 export default async function GalleryPage() {
-  const [panoramaImages, fieldPhotos] = await Promise.all([
+  const [panoramaImages, fieldPhotos, galleryProjects] = await Promise.all([
     getAllPanoramaImages(),
     getAllFieldPhotos(),
+    getAllGalleryItems(),
   ])
   return (
-    <GalleryPageClient panoramaImages={panoramaImages} fieldPhotos={fieldPhotos} />
+    <GalleryPageClient
+      panoramaImages={panoramaImages}
+      fieldPhotos={fieldPhotos}
+      galleryProjects={galleryProjects}
+    />
   )
 }
