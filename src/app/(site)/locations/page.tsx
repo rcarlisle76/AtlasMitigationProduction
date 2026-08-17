@@ -198,6 +198,8 @@ export default function LocationsPage() {
                   { county: "Cherokee County", cities: "Woodstock, Canton" },
                   { county: "Fulton County", cities: "Roswell, Alpharetta" },
                   { county: "Paulding County", cities: "Dallas, Hiram" },
+                  { county: "DeKalb County", cities: "Decatur" },
+                  { county: "Gwinnett County", cities: "Lawrenceville" },
                 ].map((area) => (
                   <div
                     key={area.county}
