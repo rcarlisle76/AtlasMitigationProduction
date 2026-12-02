@@ -21,6 +21,8 @@ const locations = [
   { name: "Woodstock, GA", href: "/locations/woodstock" },
   { name: "Canton, GA", href: "/locations/canton" },
   { name: "Roswell, GA", href: "/locations/roswell" },
+  { name: "Vinings, GA", href: "/locations/vinings" },
+  { name: "Buckhead, Atlanta", href: "/locations/buckhead" },
 ]
 
 const quickLinks = [

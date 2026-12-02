@@ -8,8 +8,23 @@ export interface Location {
   neighborhoods: string[]
   zipCodes: string[]
   responseTime: string
-  projectsCompleted: number
+  /** Omit rather than estimate: the stat card shows a ZIP-code count when absent. */
+  projectsCompleted?: number
   metaTitle: string
+  /**
+   * Overrides "City, ST" wherever the place is named in full (H1, breadcrumbs, link lists).
+   * Use for areas that are part of a larger city, e.g. "Buckhead, Atlanta".
+   */
+  displayName?: string
+  /** Area-specific content sections rendered below the intro paragraph. */
+  localSections?: { heading: string; body: string }[]
+  /** Replaces the default hero sentence under the H1 (standard locations only). */
+  heroLine?: string
+  /**
+   * Slugs shown under "Nearby Service Areas", in order. When omitted, the page
+   * falls back to other locations in the same county, then the rest.
+   */
+  nearby?: string[]
   metaDescription: string
   /**
    * "standard" (default) = local metro-Atlanta footprint with same-day emergency dispatch.
@@ -212,9 +227,45 @@ export const locations: Location[] = [
     zipCodes: ["30080", "30081", "30082"],
     responseTime: "35 minutes",
     projectsCompleted: 89,
+    nearby: ["vinings", "marietta", "buckhead", "powder-springs", "kennesaw"],
     metaTitle: "Water & Fire Damage Restoration Smyrna GA | Fast Response",
     metaDescription:
       "Emergency water and fire damage restoration in Smyrna, GA. 35-min response. Vinings, Downtown & all areas. Cobb County experts. Call (770) 588-1119.",
+  },
+  {
+    slug: "vinings",
+    city: "Vinings",
+    state: "GA",
+    county: "Cobb County",
+    featured: false,
+    heroLine:
+      "24/7 emergency fire and water damage restoration for Vinings homes, condominiums, and townhome communities.",
+    description:
+      "Vinings sits where Cobb County meets the Chattahoochee River, just across from Buckhead. It mixes historic homes around Vinings Village, established neighborhoods along Paces Ferry Road, and dense condo, apartment, and townhome communities near Cumberland and the Galleria.\n\nThat mix creates its own restoration problems. In stacked and attached housing, a supply-line failure or water heater leak on one floor can travel through shared walls and ceilings into neighboring units within hours. Owners, HOAs, and insurance carriers all have a stake in the outcome. In the older homes near the village, original plumbing, crawlspaces, and finished basements are common sources of water damage and hidden mold growth.\n\nAtlas Mitigation responds 24/7 with IICRC-certified technicians trained in water damage restoration (WRT), applied microbial remediation (AMRT), and fire and smoke restoration (FSRT). We document every loss to industry standards and work directly with your insurance adjuster. For multi-unit losses, we coordinate with property managers and HOAs so every affected unit is dried, documented, and restored correctly.",
+    localSections: [
+      {
+        heading: "Cumberland/Galleria Commercial and Mixed-Use Properties",
+        body: "The Cumberland and Galleria area next to Vinings is full of offices, hotels, retail, and mixed-use buildings. For commercial clients, we plan work around business hours, set up containment so unaffected areas stay open, and provide the moisture logs and photo documentation that property managers and insurers ask for.",
+      },
+      {
+        heading: "Storms Near the Chattahoochee",
+        body: "Vinings sits along the Chattahoochee River, and storms in this part of Cobb County can bring fallen trees, roof damage, and surface flooding. We provide emergency tarping, board-up, and water removal, then restore the property and work directly with your insurance company.",
+      },
+    ],
+    neighborhoods: [
+      "Vinings Village",
+      "Vinings Estates",
+      "Paces Ferry Road corridor",
+      "Cumberland / Galleria area",
+      "Chattahoochee riverfront communities",
+      "Vinings condominium and townhome communities",
+    ],
+    zipCodes: ["30339"],
+    responseTime: "35 minutes",
+    nearby: ["smyrna", "buckhead", "marietta", "sandy-springs"],
+    metaTitle: "Water & Fire Damage Restoration Vinings GA | 24/7 Emergency Response",
+    metaDescription:
+      "IICRC-certified water, fire & mold restoration in Vinings, GA (30339). 24/7 response for homes, condos & townhomes near Paces Ferry & Cumberland. Call (770) 588-1119.",
   },
   {
     slug: "powder-springs",
@@ -288,23 +339,43 @@ export const locations: Location[] = [
     slug: "buckhead",
     city: "Buckhead",
     state: "GA",
+    displayName: "Buckhead, Atlanta",
     county: "Fulton County",
     featured: false,
     description:
-      "Atlas Mitigation specializes in high-end restoration services for Buckhead, Atlanta's premier upscale district. Home to luxury estates, high-rise condominiums, and prestigious commercial properties, Buckhead demands restoration professionals who understand the value of fine finishes and premium materials. Our team provides meticulous restoration for water, fire, and mold damage, protecting your investment with the care and attention Buckhead properties deserve.",
+      "Atlas Mitigation provides high-end restoration services in Buckhead, the northern district of the City of Atlanta. Buckhead is home to luxury estates, high-rise condominiums, and prestigious commercial properties, and its owners need restoration professionals who understand fine finishes and premium materials. Our team handles water, fire, and mold damage with the care Buckhead properties deserve, from the estates along West Paces Ferry Road to the towers around Lenox and Phipps Plaza.",
+    localSections: [
+      {
+        heading: "High-Rise Condos and Shared-Wall Water Damage",
+        body: "Many Buckhead residents live in mid- and high-rise buildings along Peachtree Road and around Lenox. In a tower, a failed supply line or an overflowing tub rarely stays in one unit: water travels down through ceilings, walls, and shared chases into the homes below. We coordinate with building management and HOA boards, document moisture in every affected unit for each owner's insurance claim, and follow building rules on elevator reservations, work hours, and access.",
+      },
+      {
+        heading: "Estate Homes in Tuxedo Park, Chastain Park, and Paces",
+        body: "Buckhead's larger single-family homes often include custom millwork, site-finished hardwood, natural stone, plaster walls, and finished basements. Saving original materials costs far less than replacing them, so we focus on controlled, targeted drying and careful handling of contents rather than demolition. When a finish has to come out, we document it thoroughly so your insurance adjuster can see why.",
+      },
+      {
+        heading: "Older Homes in Garden Hills and Peachtree Hills",
+        body: "Garden Hills, Peachtree Hills, and Peachtree Battle include many homes from the early and middle 20th century, with crawl spaces, older plumbing, and additions built in different eras. After a leak or heavy rain, these houses are prone to hidden moisture and crawl-space mold. We use moisture mapping and thermal imaging to find water behind walls and under floors before it becomes a mold problem.",
+      },
+      {
+        heading: "Storms, Creeks, and Mature Trees",
+        body: "Buckhead's tree canopy is one of the things people love about the area, but in summer storms falling limbs regularly damage roofs and let water in. Homes near Nancy Creek and Peachtree Creek also face flash-flood and groundwater risk during heavy rain. We provide emergency roof tarping, board-up, and water extraction, then dry and restore the structure.",
+      },
+    ],
     neighborhoods: [
       "Tuxedo Park",
       "Chastain Park",
       "Peachtree Hills",
       "Garden Hills",
       "Peachtree Battle",
-      "Brookhaven",
       "Lenox",
-      "Phipps Plaza Area",
+      "Phipps Plaza area",
+      "West Paces Ferry / Paces",
     ],
-    zipCodes: ["30305", "30309", "30319", "30324", "30326", "30342"],
+    zipCodes: ["30305", "30319", "30324", "30326", "30327", "30342"],
     responseTime: "40 minutes",
     projectsCompleted: 71,
+    nearby: ["sandy-springs", "vinings", "smyrna", "downtown-atlanta", "roswell"],
     metaTitle: "Water & Fire Damage Restoration Buckhead Atlanta | Luxury Specialists",
     metaDescription:
       "Premium water and fire damage restoration in Buckhead, Atlanta. Luxury home & high-rise specialists. Tuxedo Park, Chastain Park & all areas. Call (770) 588-1119.",
@@ -451,6 +522,28 @@ export const locations: Location[] = [
     serviceMode: "regional",
   },
 ]
+
+/** Full display name, e.g. "Marietta, GA" or "Buckhead, Atlanta". */
+export function getLocationLabel(location: Pick<Location, "city" | "state" | "displayName">): string {
+  return location.displayName ?? `${location.city}, ${location.state}`
+}
+
+/**
+ * Locations for the "Nearby Service Areas" list: the location's own `nearby`
+ * slugs if set, otherwise same-county locations first, then the rest.
+ */
+export function getNearbyLocations(location: Location, limit = 6): Location[] {
+  const others = locations.filter((l) => l.slug !== location.slug)
+  if (location.nearby) {
+    return location.nearby
+      .map((slug) => others.find((l) => l.slug === slug))
+      .filter((l): l is Location => l !== undefined)
+      .slice(0, limit)
+  }
+  const sameCounty = others.filter((l) => l.county === location.county)
+  const rest = others.filter((l) => l.county !== location.county)
+  return [...sameCounty, ...rest].slice(0, limit)
+}
 
 export function getLocationBySlug(slug: string): Location | undefined {
   return locations.find((l) => l.slug === slug)

@@ -325,9 +325,9 @@ export default function AboutPage() {
 
               <div className="mt-8 space-y-4">
                 {[
-                  { area: "Cobb County", cities: "Acworth, Marietta, Kennesaw, Smyrna" },
+                  { area: "Cobb County", cities: "Acworth, Marietta, Kennesaw, Smyrna, Vinings" },
                   { area: "Cherokee County", cities: "Woodstock, Canton" },
-                  { area: "Fulton County", cities: "Roswell, Alpharetta" },
+                  { area: "Fulton County", cities: "Roswell, Alpharetta, Sandy Springs, Buckhead, Downtown Atlanta" },
                 ].map((region) => (
                   <div key={region.area} className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-atlas-primary" />

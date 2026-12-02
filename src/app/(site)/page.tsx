@@ -124,7 +124,7 @@ const benefits = [
 
 
 // Service areas
-const serviceAreas = [
+const serviceAreas: { city: string; slug: string; featured: boolean; label?: string }[] = [
   { city: "Acworth", slug: "acworth", featured: true },
   { city: "Marietta", slug: "marietta", featured: true },
   { city: "Kennesaw", slug: "kennesaw", featured: true },
@@ -133,9 +133,10 @@ const serviceAreas = [
   { city: "Roswell", slug: "roswell", featured: false },
   { city: "Alpharetta", slug: "alpharetta", featured: false },
   { city: "Smyrna", slug: "smyrna", featured: false },
+  { city: "Vinings", slug: "vinings", featured: false },
   { city: "Decatur", slug: "decatur", featured: false },
-  { city: "Buckhead", slug: "buckhead", featured: false },
-  { city: "Downtown Atlanta", slug: "downtown-atlanta", featured: false },
+  { city: "Buckhead", slug: "buckhead", featured: false, label: "Buckhead, Atlanta" },
+  { city: "Downtown Atlanta", slug: "downtown-atlanta", featured: false, label: "Downtown Atlanta" },
   { city: "Lawrenceville", slug: "lawrenceville", featured: false },
   { city: "Sandy Springs", slug: "sandy-springs", featured: false },
   { city: "Braselton", slug: "braselton", featured: false },
@@ -434,7 +435,7 @@ export default async function HomePage() {
                       className={`h-4 w-4 ${area.featured ? "text-atlas-primary" : "text-muted-foreground"}`}
                     />
                     <span className={area.featured ? "font-medium" : ""}>
-                      {area.city}, GA
+                      {area.label ?? `${area.city}, GA`}
                     </span>
                   </Link>
                 ))}

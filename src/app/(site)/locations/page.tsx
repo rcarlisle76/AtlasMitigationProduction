@@ -4,7 +4,7 @@ import { Phone, MapPin, Clock, ArrowRight, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { locations } from "@/data/locations"
+import { locations, getLocationLabel } from "@/data/locations"
 import { buildOpenGraph, buildTwitter } from "@/lib/seo/metadata"
 
 const ogTitle = "Service Areas | Atlas Mitigation"
@@ -95,7 +95,7 @@ export default function LocationsPage() {
                 </div>
                 <CardContent className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-bold">
-                    {location.city}, {location.state}
+                    {getLocationLabel(location)}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {location.county}
@@ -108,7 +108,7 @@ export default function LocationsPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-atlas-primary" />
-                      <span>{location.projectsCompleted}+ projects completed</span>
+                      <span>{location.projectsCompleted ?? location.zipCodes.length}{location.projectsCompleted !== undefined ? "+ projects completed" : " ZIP codes covered"}</span>
                     </div>
                   </div>
 
@@ -152,7 +152,7 @@ export default function LocationsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h3 className="font-semibold">
-                        {location.city}, {location.state}
+                        {getLocationLabel(location)}
                       </h3>
                       <p className="text-sm text-muted-foreground">
                         {location.county}
@@ -194,9 +194,9 @@ export default function LocationsPage() {
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
-                  { county: "Cobb County", cities: "Acworth, Marietta, Kennesaw, Smyrna" },
+                  { county: "Cobb County", cities: "Acworth, Marietta, Kennesaw, Smyrna, Vinings" },
                   { county: "Cherokee County", cities: "Woodstock, Canton" },
-                  { county: "Fulton County", cities: "Roswell, Alpharetta" },
+                  { county: "Fulton County", cities: "Roswell, Alpharetta, Sandy Springs, Buckhead, Downtown Atlanta" },
                   { county: "Paulding County", cities: "Dallas, Hiram" },
                   { county: "DeKalb County", cities: "Decatur" },
                   { county: "Gwinnett County", cities: "Lawrenceville" },
